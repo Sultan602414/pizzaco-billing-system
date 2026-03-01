@@ -1,39 +1,55 @@
-# Pizzaco Restaurant Billing System
+# Pizzaco RESTAURANT BILLING SYSTEM (POS)
 
-This is a modern, fast, and user-friendly Desktop POS application for a restaurant named "Pizzaco", utilizing a Clean Architecture approach.
+Pizzaco is a modern, fast, and highly user-friendly Desktop Point-of-Sale (POS) application for a restaurant named "Pizzaco". Built meticulously using a **Clean Architecture** approach with **C# WPF** and **Entity Framework Core**, it is engineered for premium user experience and efficient daily operations.
 
-## Technology Stack
+## 🚀 Key Features
 
-- **Frontend**: C# with WPF (.NET 8)
+### 🌟 Premium Aesthetics & UX Design
+- **Modern Light Theme**: Built using a sleek `#F4F6F8` background with crisp white cards, exact typography, and sharp dynamic blues (`#2563EB`).
+- **Smooth Animations**: Items and UI elements scale smoothly on hover, featuring exact box-shadow depth drops that feel incredibly interactive. 
+- **Horizontal Category Navbar**: Features a fully horizontal sliding menu of "Pill" styled tabs instantly switching categories (`Pizza`, `Burgers`, `Deals`, etc.) to filter grid items seamlessly.
+
+### 💰 Core POS Processing Engine
+- **Grid Menu Layout**: View and select fully parsed items instantly with their live prices.
+- **Dynamic Cart Processing**: Quickly adjust quantities intuitively using big `+` and `-` touch-style buttons on your current ticket.
+- **Auto GST Tax Integration**: Calculates sub-totals natively and statically enforces the localized 16% Pakistani GST standard dynamically to all total computations before finalized.
+- **Thermal Print Receipt Engine**: Fully native `System.Drawing.Common` implementation ready to push finalized check receipts dynamically (bill numbers, localized layouts, itemized histories) natively to standard 80mm thermal receipt printers via the Windows Spooler.
+
+### 📊 Live Daily Sales Tracking & Analytics
+- **Live Daily Summary Card**: Always visibly docked at the top right of your POS. Actively auto-calculates total historic checks on the day and gives you a 100% accurate live read on:
+  - Total Valid Orders Today
+  - Total Individual Items Sold Today
+  - **Live Revenue** tracking accurately in your local currency (`Rs. `)
+
+### 📖 Order History Module
+- **Searchable Archiving**: Click into the secure `Order History` module to browse all bills. 
+- **Filtering**: Live queries instantly let you check `Today`, `Yesterday`, or a `Custom Date` using a date picker.
+- **View & Reprint**: Can click any historical transaction locally stored in the SQLite DB to natively popup the entire ticket history, or trigger a hardware `Reprint` without rebuilding tickets manually.
+
+## 💻 Technology Stack
+
+- **Frontend**: C# with WPF (.NET 8.0)
 - **Backend / Services**: C# Class Libraries
 - **Database**: SQLite & Entity Framework Core
-- **Printing**: `System.Drawing.Common` used for POS Thermal Printer support
+- **Printing API**: `System.Drawing.Common`
 
-## Application Architecture
+## 🏗 Application Architecture
 
-The system is separated into three main layers:
-1. `Pizzaco.Core`: Contains the domain models (MenuItem, Bill, BillItem).
-2. `Pizzaco.Data`: Contains the Data Access Layer with Entity Framework Core DbContext. Uses SQLite for portability.
-3. `Pizzaco.Services`: Contains the business logic operations (Billing processing, Menu/Category data retrieval).
-4. `Pizzaco.UI`: Contains the Windows Presentation Foundation (WPF) GUI and the Printer integration `PrinterService`.
+The entire ecosystem follows standard multi-layer paradigms:
+1. `Pizzaco.Core`: The central domain models (MenuItem, Bill, BillItem).
+2. `Pizzaco.Data`: Contains the exact Data Access Layer and Entity Framework Core DbContext targeting `pizzaco.db`.
+3. `Pizzaco.Services`: Highly scalable business logic operations dictating strict UI independence (Billing data retrieval, Menu querying).
+4. `Pizzaco.UI`: Contains the Windows Presentation Foundation (WPF) GUI bindings, dynamic view models, visual styles, and the `PrinterService`.
 
-## Features
-- **Grid Menu Layout**: View and select items seamlessly.
-- **Dynamic Bill Calculation**: Easily add/remove items, manage quantities, and instantly view tax/subtotal.
-- **Bill Generation**: Auto-generates unique `ORD-` format receipts and persists them to the local database.
-- **Thermal Print Receipt**: Fully handles standard 80mm thermal printers natively through the Windows Spooler (`System.Drawing.PrinterSettings`).
-
-## Setup Instructions
+## ⚙️ Setup & Run Instructions
 
 1. **Prerequisites**: Ensure you have [.NET 8 SDK](https://dotnet.microsoft.com/download) installed.
-2. **Build the Application**: Open your terminal in the `Pizzaco` root directory and execute:
+2. **Build the Solution**: Open your terminal in the `Pizzaco` root folder.
    ```bash
    dotnet build
    ```
-3. **Run the application**:
+3. **Launch the POS**:
    ```bash
    dotnet run --project Pizzaco.UI
    ```
-   *(Note: The `pizzaco.db` SQLite database will be created automatically upon the first run in the app's directory. Seed data like pizza/burgers is pre-inserted automatically.)*
-
-4. **Printer Configuration**: The application hooks directly to your default Windows Printer driver. Make sure your local default thermal printer is configured or modify the parameters in `PrinterService.cs` directly.
+   *(Note: The `pizzaco.db` SQLite database automatically creates and seeds itself upon initial execution via EF Core scripts.)*
